@@ -3,6 +3,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using TreeSizeClone.App.Services;
+using TreeSizeClone.App.Settings;
 using TreeSizeClone.App.ViewModels;
 using TreeSizeClone.Model;
 using TreeSizeClone.Scanner.Model;
@@ -149,7 +151,7 @@ public sealed class VirtualTreePresenter : FrameworkElement
             DrawText(dc, _arena.GetName(nodeIndex), typeface, textBrush, x, y, dpi);
 
             double sizeX = x + 260;
-            string sizeText = TreeNodeViewModel.FormatSize(n.SizeLogical);
+            string sizeText = SizeFormatter.Format(n.SizeLogical, AppSettingsService.Instance.Current.UnitMode);
             DrawText(dc, sizeText, typeface, dimBrush, sizeX, y, dpi);
 
             if ((n.Flags & NodeFlags.ReparsePoint) != 0)

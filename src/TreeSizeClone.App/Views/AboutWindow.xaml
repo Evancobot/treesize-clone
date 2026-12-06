@@ -1,0 +1,26 @@
+<Window x:Class="TreeSizeClone.App.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="关于 TreeSize 临摹版" Height="420" Width="460"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,16,0,0">
+            <Button Content="关闭" Width="100" IsCancel="True"/>
+        </StackPanel>
+
+        <StackPanel>
+            <TextBlock FontSize="22" FontWeight="Bold" Text="TreeSize 临摹版"/>
+            <TextBlock x:Name="VersionText" FontSize="13" Foreground="#444" Margin="0,6,0,0"/>
+            <Separator Margin="0,12,0,12"/>
+
+            <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                       Text="一个用于学习的磁盘空间分析器，按 TreeSize Free 的交互与列结构逐步临摹。"/>
+            <TextBlock TextWrapping="Wrap" Margin="0,0,0,4"
+                       Text="技术栈：C# / .NET 8 / WPF，节点采用 struct arena 分块存储，树视图为自绘 DrawingVisual 虚拟化渲染。"/>
+            <TextBlock TextWrapping="Wrap" Margin="0,0,0,4"
+                       Text="分层约束：Scanner 与 Model 不引用任何 UI 类型；扫描在后台线程执行，UI 线程不直接访问文件系统。"/>
+            <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#666"
+                       Text="本项目仅作技术练习用途，与 JAM Software 的 TreeSize 无隶属关系，TreeSize 为其各自所有者的商标。"/>
+        </StackPanel>
+    </DockPanel>
+</Window>

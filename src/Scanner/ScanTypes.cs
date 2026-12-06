@@ -10,7 +10,19 @@ public sealed class ScanOptions
     /// <summary>重解析点（junction/symlink/mount point）默认不跟随，见计划 3.1。</summary>
     public bool FollowReparsePoints { get; init; }
 
-    public static ScanOptions Default => new() { Threads = 0, FollowReparsePoints = false };
+    /// <summary>是否包含隐藏文件/目录（FILE_ATTRIBUTE_HIDDEN），默认纳入。</summary>
+    public bool IncludeHidden { get; init; } = true;
+
+    /// <summary>是否包含系统文件/目录（FILE_ATTRIBUTE_SYSTEM），默认纳入。</summary>
+    public bool IncludeSystem { get; init; } = true;
+
+    public static ScanOptions Default => new()
+    {
+        Threads = 0,
+        FollowReparsePoints = false,
+        IncludeHidden = true,
+        IncludeSystem = true,
+    };
 }
 
 public sealed class ScanProgress

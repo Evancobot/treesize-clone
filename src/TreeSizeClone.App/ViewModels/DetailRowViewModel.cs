@@ -1,3 +1,5 @@
+using TreeSizeClone.App.Services;
+using TreeSizeClone.App.Settings;
 using TreeSizeClone.Model.Columns;
 using TreeSizeClone.Scanner.Model;
 
@@ -32,8 +34,8 @@ public sealed class DetailRowViewModel
     public int FileCount => _arena[_nodeIndex].FileCount;
     public int FolderCount => _arena[_nodeIndex].ChildFolderCount;
 
-    public string SizeDisplay => TreeNodeViewModel.FormatSize(SizeLogical);
-    public string AllocatedDisplay => TreeNodeViewModel.FormatSize(SizeAllocated);
+    public string SizeDisplay => SizeFormatter.Format(SizeLogical, AppSettingsService.Instance.Current.UnitMode);
+    public string AllocatedDisplay => SizeFormatter.Format(SizeAllocated, AppSettingsService.Instance.Current.UnitMode);
 
     public DateTime LastWrite =>
         DateTime.FromFileTimeUtc(_arena[_nodeIndex].LastWriteUtcTicks).ToLocalTime();

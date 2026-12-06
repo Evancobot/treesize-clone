@@ -11,6 +11,8 @@ internal static class NativeMethods
     public const int ERROR_SHARING_VIOLATION = 32;
 
     public const uint FILE_ATTRIBUTE_DIRECTORY = 0x10;
+    public const uint FILE_ATTRIBUTE_HIDDEN = 0x2;
+    public const uint FILE_ATTRIBUTE_SYSTEM = 0x4;
     public const uint FILE_ATTRIBUTE_REPARSE_POINT = 0x400;
 
     public const uint FINDEX_INFO_LEVELS = 1; // FindExInfoBasic

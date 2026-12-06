@@ -105,6 +105,14 @@ public sealed class FileSystemScanner
             bool isReparse = (attrs & FILE_ATTRIBUTE_REPARSE_POINT) != 0;
             bool isDir = (attrs & FILE_ATTRIBUTE_DIRECTORY) != 0;
 
+            // 设置过滤：隐藏/系统项在进入 reparse/目录/文件任一处理前直接跳过，
+            // 不建节点，AggregateUp 自然不计入其大小与计数。
+            if ((!_options.IncludeHidden && (attrs & FILE_ATTRIBUTE_HIDDEN) != 0) ||
+                (!_options.IncludeSystem && (attrs & FILE_ATTRIBUTE_SYSTEM) != 0))
+            {
+                continue;
+            }
+
             if (isReparse && !_options.FollowReparsePoints)
             {
                 // 不跟随重解析点，单独建节点并标注，防止环导致死循环（计划 3.1）

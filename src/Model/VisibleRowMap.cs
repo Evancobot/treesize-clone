@@ -65,6 +65,74 @@ public sealed class VisibleRowMap
         if (changed) _dirty = true;
     }
 
+    /// <summary>全部折叠：清空展开集，仅保留根行。</summary>
+    public void CollapseAll()
+    {
+        if (_expanded.Count == 0 && !_dirty) return;
+        _expanded.Clear();
+        _dirty = true;
+    }
+
+    /// <summary>展开指定节点及其全部后代（菜单“展开选中”）。调用方应避免对超大子树使用。</summary>
+    public void ExpandNode(int nodeIndex)
+    {
+        if (!HasChildren(nodeIndex)) return;
+        ExpandDescendants(nodeIndex);
+        _dirty = true;
+    }
+
+    /// <summary>
+    /// 从根展开到指定深度：深度 &lt; depth 且有子项的节点全部展开。
+    /// depth=1 表示只显示根的直接子项（根展开）。先折叠再按层展开，结果确定。
+    /// </summary>
+    public void ExpandToDepth(int depth)
+    {
+        _expanded.Clear();
+        if (depth <= 0)
+        {
+            _dirty = true;
+            return;
+        }
+
+        // 迭代 DFS，避免对宽树递归；深度达到 depth 的分支不再入栈。
+        var stack = new Stack<int>();
+        stack.Push(_rootIndex);
+        while (stack.Count > 0)
+        {
+            int node = stack.Pop();
+            ref readonly NodeData data = ref _arena[node];
+            if (data.Depth >= depth || data.FirstChildIndex < 0) continue;
+
+            _expanded.Add(node);
+            int child = data.FirstChildIndex;
+            while (child >= 0)
+            {
+                stack.Push(child);
+                child = _arena[child].NextSiblingIndex;
+            }
+        }
+        _dirty = true;
+    }
+
+    private void ExpandDescendants(int node)
+    {
+        // 迭代 DFS 收集所有“有子项”的后代节点加入展开集。
+        var stack = new Stack<int>();
+        stack.Push(node);
+        while (stack.Count > 0)
+        {
+            int current = stack.Pop();
+            int child = _arena[current].FirstChildIndex;
+            if (child < 0) continue;
+            _expanded.Add(current);
+            while (child >= 0)
+            {
+                stack.Push(child);
+                child = _arena[child].NextSiblingIndex;
+            }
+        }
+    }
+
     /// <summary>取可视窗口 [start, start+count) 的节点下标，供 UI 只渲染这一段。</summary>
     public ReadOnlySpan<int> GetVisibleRange(int start, int count)
     {
