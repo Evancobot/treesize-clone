@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\src\Scanner\Scanner.csproj" />
+    <ProjectReference Include="..\src\Model\Model.csproj" />
   </ItemGroup>
 
 </Project>

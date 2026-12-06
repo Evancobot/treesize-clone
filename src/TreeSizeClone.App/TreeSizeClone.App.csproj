@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Scanner\Scanner.csproj" />
+    <ProjectReference Include="..\Model\Model.csproj" />
   </ItemGroup>
 
 </Project>

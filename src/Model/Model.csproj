@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TreeSizeClone.Model</RootNamespace>
+    <AssemblyName>Model</AssemblyName>
+    <!-- 计划 4.2 铁律：Model 不得引用 System.Windows，故不开启 UseWPF -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Scanner\Scanner.csproj" />
+  </ItemGroup>
+
+</Project>

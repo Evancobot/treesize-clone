@@ -19,17 +19,17 @@ public sealed class NodeArena
 
     public NodeArena(int estimatedNodes = 0)
     {
+        // 容量按预估一次性预留底层 List 的扩容空间，但只创建当前在用的第 0 块。
+        // AddNode 始终在“最后一块”写满后追加新块，保证 下标 == 块号*BlockSize + 块内偏移 恒成立。
+        // 切勿在这里预建多块却不推进 _usedInCurrentBlock：否则前 BlockSize 个节点会全挤进第 0 块，
+        // 写满后 AddNode 的 blockIndex++ 又会跳过预建块，造成节点下标错乱与兄弟链自环。
+        int blocksNeeded = estimatedNodes <= 0
+            ? 1
+            : (estimatedNodes + BlockSize - 1) / BlockSize;
+        _blocks.Capacity = blocksNeeded;
+        _nameBlocks.Capacity = blocksNeeded;
         _blocks.Add(new NodeData[BlockSize]);
         _nameBlocks.Add(new byte[BlockSize]);
-        if (estimatedNodes > 0)
-        {
-            int blocksNeeded = (estimatedNodes + BlockSize - 1) / BlockSize;
-            for (int i = 1; i < blocksNeeded; i++)
-            {
-                _blocks.Add(new NodeData[BlockSize]);
-                _nameBlocks.Add(new byte[BlockSize]);
-            }
-        }
     }
 
     public ref NodeData this[int index]
